@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Landing pages que transformam cliques em pacientes. Especialistas em presença digital para profissionais e clínicas da saúde." />
+  <title>SaúdeLink Pro – Landing Pages para Saúde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CUSTOM PROPERTIES (DESIGN TOKENS)
+    ============================================= */
+    :root {
+      --color-primary:     #005B73;
+      --color-secondary:   #00A878;
+      --color-neutral:     #333333;
+      --color-gold:        #FFD700;
+      --color-gold-dark:   #C9A800;
+      --color-bg:          #F7FAFB;
+      --color-surface:     #FFFFFF;
+      --color-text:        #333333;
+      --color-text-light:  #6B7A85;
+      --color-border:      #E0E8EC;
+
+      --font-main: 'Montserrat', sans-serif;
+
+      --radius-sm:  8px;
+      --radius-md:  16px;
+      --radius-lg:  24px;
+      --radius-xl:  40px;
+
+      --shadow-sm:  0 2px 8px rgba(0,91,115,.08);
+      --shadow-md:  0 8px 32px rgba(0,91,115,.12);
+      --shadow-lg:  0 20px 60px rgba(0,91,115,.16);
+
+      --transition: 0.3s cubic-bezier(.4,0,.2,1);
+
+      --section-gap: clamp(60px, 8vw, 120px);
+      --container:   min(1200px, 100% - 2rem);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg:         #071A20;
+        --color-surface:    #0D2A34;
+        --color-text:       #E8F4F7;
+        --color-text-light: #8BADB8;
+        --color-border:     #1A3D4A;
+      }
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =============================================
+       UTILITIES
+    ============================================= */
+    .container {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    .section {
+      padding-block: var(--section-gap);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,168,120,.12);
+      color: var(--color-secondary);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(0,168,120,.25);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--color-primary);
+      margin-bottom: .75rem;
+    }
+
+    .section-subtitle {
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      color: var(--color-text-light);
+      max-width: 560px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-center .section-subtitle {
+      margin-inline: auto;
+    }
+
+    /* Animação de entrada por scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .6s var(--transition), transform .6s var(--transition);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* =============================================
+       BOTÕES
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-family: var(--font-main);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--color-gold);
+      color: #1A1A1A;
+      box-shadow: 0 4px 20px rgba(255,215,0,.35);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--color-gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255,215,0,.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus-visible {
+      background: var(--color-primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      border-color: rgba(255,255,255,.4);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,.25);
+      transform: translateY(-2px);
+    }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+      transition: all var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(7,26,32,.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: .65rem 0;
+    }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .navbar__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+      letter-spacing: -.01em;
+    }
+
+    .navbar__logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--color-gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .navbar__logo-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .logo-saude  { color: #fff; font-weight: 500; }
+    .logo-link   { color: var(--color-gold); font-weight: 800; }
+    .logo-pro    {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      background: var(--color-gold);
+      color: #1A1A1A;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 2px;
+      vertical-align: middle;
+    }
+
+    .navbar__nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .navbar__nav a {
+      color: rgba(255,255,255,.8);
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .navbar__nav a:hover {
+      color: var(--color-gold);
+    }
+
+    .navbar__cta {
+      flex-shrink: 0;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    @media (max-width: 768px) {
+      .navbar__nav,
+      .navbar__cta { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero {
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(0,168,120,.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(255,215,0,.08) 0%, transparent 50%),
+        linear-gradient(135deg, #003647 0%, #005B73 50%, #006B85 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    /* Grade de pontos decorativa */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,215,0,.15);
+      border: 1px solid rgba(255,215,0,.3);
+      color: var(--color-gold);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__title {
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 1.25rem;
+      letter-spacing: -.02em;
+    }
+
+    .hero__title em {
+      font-style: normal;
+      color: var(--color-gold);
+    }
+
+    .hero__subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,.75);
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+      font-weight: 400;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero__stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--color-gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: .78rem;
+      color: rgba(255,255,255,.6);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Card mockup hero */
+    .hero__visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .mockup-card {
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow-lg);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .mockup-browser {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .mockup-bar {
+      background: rgba(0,0,0,.25);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .mockup-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.3);
+    }
+
+    .mockup-dots span:first-child { background: #FF5F57; }
+    .mockup-dots span:nth-child(2) { background: #FEBC2E; }
+    .mockup-dots span:nth-child(3) { background: #28C840; }
+
+    .mockup-url {
+      flex: 1;
+      background: rgba(255,255,255,.08);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: .7rem;
+      color: rgba(255,255,255,.5);
+      font-family: monospace;
+    }
+
+    .mockup-content {
+      padding: 20px;
+    }
+
+    .mockup-hero-bar {
+      height: 12px;
+      background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: 75%;
+    }
+
+    .mockup-line {
+      height: 8px;
+      background: rgba(255,255,255,.12);
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .mockup-line.short  { width: 55%; }
+    .mockup-line.medium { width: 80%; }
+
+    .mockup-cta-bar {
+      height: 32px;
+      background: var(--color-gold);
+      border-radius: 100px;
+      margin-top: 16px;
+      width: 50%;
+    }
+
+    .mockup-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .metric-chip {
+      background: rgba(0,168,120,.2);
+      border: 1px solid rgba(0,168,120,.3);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .metric-chip strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--color-secondary);
+      font-weight: 800;
+    }
+
+    .metric-chip span {
+      font-size: .65rem;
+      color: rgba(255,255,255,.6);
+    }
+
+    @media (max-width: 900px) {
+      .hero__inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero__subtitle { max-width: 100%; }
+      .hero__actions  { justify-content: center; }
+      .hero__stats    { justify-content: center; }
+      .hero__visual   { display: none; }
+    }
+
+    /* =============================================
+       TRUST BAR (logos / especialidades)
+    ============================================= */
+    .trust-bar {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding-block: 1.5rem;
+    }
+
+    .trust-bar__inner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .trust-bar__label {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--color-text-light);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      flex-shrink: 0;
+    }
+
+    .trust-bar__divider {
+      width: 1px;
+      height: 20px;
+      background: var(--color-border);
+    }
+
+    .trust-bar__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      justify-content: center;
+    }
+
+    .specialty-tag {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--color-text-light);
+      white-space: nowrap;
+    }
+
+    /* =============================================
+       PROBLEM / SOLUTION
+    ============================================= */
+    .problem {
+      background: var(--color-surface);
+    }
+
+    .problem__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .pain-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .pain-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: rgba(220,50,50,.05);
+      border: 1px solid rgba(220,50,50,.12);
+      border-radius: var(--radius-md);
+    }
+
+    .pain-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(220,50,50,.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .pain-text {
+      font-size: .95rem;
+      color: var(--color-text);
+      font-weight: 500;
+      padding-top: 6px;
+    }
+
+    .solution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .solution-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: rgba(0,168,120,.05);
+      border: 1px solid rgba(0,168,120,.15);
+      border-radius: var(--radius-md);
+    }
+
+    .solution-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(0,168,120,.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .solution-text {
+      font-size: .95rem;
+      color: var(--color-text);
+      font-weight: 500;
+      padding-top: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .problem__grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       COMO FUNCIONA
+    ============================================= */
+    .how {
+      background: var(--color-bg);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .step-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .step-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+      border-color: var(--color-primary);
+    }
+
+    .step-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .step-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--color-border);
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: color var(--transition);
+    }
+
+    .step-card:hover .step-number {
+      color: rgba(0,91,115,.15);
+    }
+
+    .step-icon {
+      font-size: 2rem;
+      margin-bottom: .75rem;
+    }
+
+    .step-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: .5rem;
+    }
+
+    .step-desc {
+      font-size: .9rem;
+      color: var(--color-text-light);
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       DIFERENCIAIS
+    ============================================= */
+    .features {
+      background: var(--color-surface);
+    }
+
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: all var(--transition);
+    }
+
+    .feature-card:hover {
+      background: var(--color-surface);
+      border-color: var(--color-secondary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .feature-card__icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-card__title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: .5rem;
+    }
+
+    .feature-card__desc {
+      font-size: .9rem;
+      color: var(--color-text-light);
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       PORTFÓLIO / CASOS
+    ============================================= */
+    .portfolio {
+      background: var(--color-bg);
+    }
+
+    .portfolio__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .case-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .case-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .case-card__preview {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-card__preview--derm {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .case-card__preview--fisio {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+
+    .case-card__preview--personal {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+
+    .case-card__preview--odonto {
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+    }
+
+    .case-card__body {
+      padding: 1.5rem;
+    }
+
+    .case-card__specialty {
+      display: inline-block;
+      background: rgba(0,91,115,.08);
+      color: var(--color-primary);
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: .75rem;
+    }
+
+    .case-card__title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: .5rem;
+    }
+
+    .case-card__desc {
+      font-size: .88rem;
+      color: var(--color-text-light);
+      margin-bottom: 1rem;
+    }
+
+    .case-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+    }
+
+    .case-metric {
+      text-align: center;
+      padding: .75rem;
+      background: var(--color-bg);
+      border-radius: var(--radius-sm);
+    }
+
+    .case-metric strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--color-secondary);
+    }
+
+    .case-metric span {
+      font-size: .7rem;
+      color: var(--color-text-light);
+    }
+
+    /* =============================================
+       DEPOIMENTOS
+    ============================================= */
+    .testimonials {
+      background: linear-gradient(135deg, #003647 0%, #005B73 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .testimonials .section-title {
+      color: #fff;
+    }
+
+    .testimonials .section-subtitle {
+      color: rgba(255,255,255,.65);
+    }
+
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: all var(--transition);
+    }
+
+    .testimonial-card:hover {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,215,0,.3);
+      transform: translateY(-4px);
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .testimonial-text {
+      font-size: .95rem;
+      color: rgba(255,255,255,.85);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 700;
+      color: #fff;
+      font-size: .95rem;
+    }
+
+    .author-role {
+      font-size: .78rem;
+      color: rgba(255,255,255,.55);
+    }
+
+    /* =============================================
+       PLANOS
+    ============================================= */
+    .pricing {
+      background: var(--color-bg);
+    }
+
+    .pricing__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .plan-card--featured {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      transform: scale(1.03);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .plan-card:not(.plan-card--featured):hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-gold);
+      color: #1A1A1A;
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      padding: 4px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--color-secondary);
+      margin-bottom: .5rem;
+    }
+
+    .plan-card--featured .plan-name {
+      color: rgba(255,255,255,.7);
+    }
+
+    .plan-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      line-height: 1;
+      margin-bottom: .25rem;
+    }
+
+    .plan-card--featured .plan-price {
+      color: #fff;
+    }
+
+    .plan-price sup {
+      font-size: 1rem;
+      font-weight: 600;
+      vertical-align: super;
+    }
+
+    .plan-desc {
+      font-size: .85rem;
+      color: var(--color-text-light);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .plan-card--featured .plan-desc {
+      color: rgba(255,255,255,.6);
+      border-color: rgba(255,255,255,.15);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      flex: 1;
+      margin-bottom: 2rem;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .9rem;
+      color: var(--color-text);
+    }
+
+    .plan-card--featured .plan-features li {
+      color: rgba(255,255,255,.85);
+    }
+
+    .plan-features li::before {
+      content: '✓';
+      width: 20px;
+      height: 20px;
+      background: rgba(0,168,120,.12);
+      color: var(--color-secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .plan-card--featured .plan-features li::before {
+      background: rgba(255,215,0,.2);
+      color: var(--color-gold);
+    }
+
+    .plan-card .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* =============================================
+       FAQ
+    ============================================= */
+    .faq {
+      background: var(--color-surface);
+    }
+
+    .faq__list {
+      max-width: 720px;
+      margin: 3rem auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .faq-item {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: var(--color-bg);
+      border: none;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-align: left;
+      transition: background var(--transition);
+    }
+
+    .faq-question:hover {
+      background: var(--color-border);
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--color-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform var(--transition);
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+    }
+
+    .faq-answer p {
+      padding: 1.25rem 1.5rem;
+      font-size: .9rem;
+      color: var(--color-text-light);
+      line-height: 1.7;
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* =============================================
+       CTA FINAL
+    ============================================= */
+    .cta-final {
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(0,168,120,.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(255,215,0,.08) 0%, transparent 50%),
+        linear-gradient(135deg, #003647 0%, #005B73 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .cta-final__inner {
+      position: relative;
+      max-width: 680px;
+      margin-inline: auto;
+    }
+
+    .cta-final__title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .cta-final__title em {
+      color: var(--color-gold);
+      font-style: normal;
+    }
+
+    .cta-final__sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-final__actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-final__note {
+      font-size: .8rem;
+      color: rgba(255,255,255,.45);
+    }
+
+    /* =============================================
+       LEAD MAGNET
+    ============================================= */
+    .lead-magnet {
+      background: var(--color-bg);
+    }
+
+    .lead-magnet__inner {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: clamp(2rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .lead-magnet__title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: .75rem;
+    }
+
+    .lead-magnet__desc {
+      font-size: 1rem;
+      color: var(--color-text-light);
+    }
+
+    .lead-form {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      min-width: 300px;
+    }
+
+    .lead-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 14px 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 100px;
+      font-family: var(--font-main);
+      font-size: .95rem;
+      background: var(--color-bg);
+      color: var(--color-text);
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .lead-form input:focus {
+      border-color: var(--color-primary);
+    }
+
+    @media (max-width: 768px) {
+      .lead-magnet__inner {
+        grid-template-columns: 1fr;
+      }
+      .lead-form { min-width: unset; }
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .footer {
+      background: #071A20;
+      color: rgba(255,255,255,.6);
+      padding-block: 3rem 2rem;
+    }
+
+    .footer__inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer__brand p {
+      font-size: .9rem;
+      line-height: 1.7;
+      margin-top: .75rem;
+      max-width: 320px;
+    }
+
+    .footer__col-title {
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.35);
+      margin-bottom: 1rem;
+    }
+
+    .footer__links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .footer__links a {
+      font-size: .9rem;
+      color: rgba(255,255,255,.55);
+      transition: color var(--transition);
+    }
+
+    .footer__links a:hover {
+      color: var(--color-gold);
+    }
+
+    .footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: .82rem;
+    }
+
+    .footer__social {
+      display: flex;
+      gap: .75rem;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,.07);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      transition: all var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--color-gold);
+      color: #1A1A1A;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .footer__inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    /* =============================================
+       WHATSAPP FLOAT
+    ============================================= */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      cursor: pointer;
+      transition: all var(--transition);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 32px rgba(37,211,102,.5);
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,.4); }
+      50%       { box-shadow: 0 4px 36px rgba(37,211,102,.65); }
+    }
+
+    /* =============================================
+       SCROLL TO TOP
+    ============================================= */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      z-index: 999;
+      width: 44px;
+      height: 44px;
+      background: var(--color-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all var(--transition);
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scroll-top:hover {
+      background: var(--color-secondary);
+      transform: translateY(-3px);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =============================================
+       NAVBAR
+  ============================================= -->
+  <header>
+    <nav class="navbar" id="navbar" aria-label="Navegação principal">
+      <div class="container">
+        <div class="navbar__inner">
+
+          <!-- Logo -->
+          <a href="#" class="navbar__logo" aria-label="SaúdeLink Pro – Início">
+            <div class="navbar__logo-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="#005B73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="#005B73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 12h1.5l1 -2 1.5 4 1 -3 .5 1H16" stroke="#00A878" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span>
+              <span class="logo-saude">Saúde</span><span class="logo-link">Link</span>
+              <span class="logo-pro">PRO</span>
+            </span>
+          </a>
+
+          <!-- Nav links -->
+          <ul class="navbar__nav">
+            <li><a href="#como-funciona">Como Funciona</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#planos">Planos</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+
+          <!-- CTA -->
+          <div class="navbar__cta">
+            <a href="#contato" class="btn btn-primary" style="padding:10px 22px;font-size:.9rem;">
+              Diagnóstico Grátis →
+            </a>
+          </div>
+
+          <!-- Hamburger mobile -->
+          <button class="hamburger" aria-label="Abrir menu" id="hamburger">
+            <span></span><span></span><span></span>
+          </button>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =============================================
+         HERO
+    ============================================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__inner">
+
+          <div class="hero__content">
+            <div class="hero__tag" aria-label="Especialistas em saúde digital">
+              ⚕️ &nbsp;Especialistas em Saúde Digital
+            </div>
+
+            <h1 class="hero__title" id="hero-title">
+              Landing Pages que<br/>
+              Transformam Cliques<br/>
+              em <em>Pacientes Reais</em>
+            </h1>
+
+            <p class="hero__subtitle">
+              Desenvolvemos páginas de alta conversão para médicos, dentistas,
+              clínicas de estética e profissionais da saúde que querem
+              resultados mensuráveis — não apenas "visitas".
+            </p>
+
+            <div class="hero__actions">
+              <a href="#contato" class="btn btn-primary">
+                Solicite um Diagnóstico Grátis →
+              </a>
+              <a href="#portfolio" class="btn btn-ghost">
+                Ver Portfólio
+              </a>
+            </div>
+
+            <div class="hero__stats" aria-label="Números da SaúdeLink Pro">
+              <div class="stat-item">
+                <span class="stat-number">+120</span>
+                <span class="stat-label">Páginas entregues</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">18%</span>
+                <span class="stat-label">Taxa média de conversão</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">7 dias</span>
+                <span class="stat-label">Prazo de entrega</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mockup visual -->
+          <div class="hero__visual" aria-hidden="true">
+            <div class="mockup-card">
+              <div class="mockup-browser">
+                <div class="mockup-bar">
+                  <div class="mockup-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="mockup-url">saude.link/dra-carolina</div>
+                </div>
+                <div class="mockup-content">
+                  <div class="mockup-hero-bar"></div>
+                  <div class="mockup-line medium"></div>
+                  <div class="mockup-line short"></div>
+                  <div class="mockup-line medium"></div>
+                  <div class="mockup-line short"></div>
+                  <div class="mockup-cta-bar"></div>
+                </div>
+              </div>
+              <div class="mockup-metrics">
+                <div class="metric-chip">
+                  <strong>18%</strong>
+                  <span>Taxa de conversão</span>
+                </div>
+                <div class="metric-chip">
+                  <strong>+47</strong>
+                  <span>Novos agendamentos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         TRUST BAR
+    ============================================= -->
+    <div class="trust-bar" role="complementary" aria-label="Especialidades atendidas">
+      <div class="container">
+        <div class="trust-bar__inner">
+          <span class="trust-bar__label">Atendemos</span>
+          <div class="trust-bar__divider" aria-hidden="true"></div>
+          <div class="trust-bar__tags">
+            <span class="specialty-tag">Dermatologia</span>
+            <span class="specialty-tag">Odontologia</span>
+            <span class="specialty-tag">Cirurgia Plástica</span>
+            <span class="specialty-tag">Estética</span>
+            <span class="specialty-tag">Fisioterapia</span>
+            <span class="specialty-tag">Personal Trainer</span>
+            <span class="specialty-tag">Psicologia</span>
+            <span class="specialty-tag">Nutrição</span>
+            <span class="specialty-tag">Oftalmologia</span>
+            <span class="specialty-tag">+ muito mais</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============================================
+         PROBLEMA vs SOLUÇÃO
+    ============================================= -->
+    <section class="problem section" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="problem__grid">
+
+          <div class="reveal">
+            <div class="badge">O Problema</div>
+            <h2 class="section-title" id="problem-title">
+              O que acontece com<br/>páginas genéricas
+            </h2>
+            <ul class="pain-list" role="list">
+              <li class="pain-item">
+                <div class="pain-icon" aria-hidden="true">😩</div>
+                <span class="pain-text">Site bonito, mas que não converte visitantes em agendamentos</span>
+              </li>
+              <li class="pain-item">
+                <div class="pain-icon" aria-hidden="true">📉</div>
+                <span class="pain-text">Investimento em tráfego sem retorno mensurável</span>
+              </li>
+              <li class="pain-item">
+                <div class="pain-icon" aria-hidden="true">📵</div>
+                <span class="pain-text">Pacientes perdem o botão de agendamento no celular</span>
+              </li>
+              <li class="pain-item">
+                <div class="pain-icon" aria-hidden="true">🔍</div>
+                <span class="pain-text">Dependência total de indicações e redes sociais</span>
+              </li>
+              <li class="pain-item">
+                <div class="pain-icon" aria-hidden="true">💸</div>
+                <span class="pain-text">Pacientes de baixo perfil que não valorizam o atendimento</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal reveal-delay-2">
+            <div class="badge" style="background:rgba(0,168,120,.12);color:var(--color-secondary);border-color:rgba(0,168,120,.25);">
+              A Solução
+            </div>
+            <h2 class="section-title">
+              O que uma página<br/>estratégica entrega
+            </h2>
+            <ul class="solution-list" role="list">
+              <li class="solution-item">
+                <div class="solution-icon" aria-hidden="true">🎯</div>
+                <span class="solution-text">Estrutura focada em captura de leads qualificados 24h por dia</span>
+              </li>
+              <li class="solution-item">
+                <div class="solution-icon" aria-hidden="true">📱</div>
+                <span class="solution-text">Design mobile-first — 72% dos agendamentos vêm do celular</span>
+              </li>
+              <li class="solution-item">
+                <div class="solution-icon" aria-hidden="true">🏆</div>
+                <span class="solution-text">Posicionamento de autoridade que filtra pacientes de alto valor</span>
+              </li>
+              <li class="solution-item">
+                <div class="solution-icon" aria-hidden="true">📊</div>
+                <span class="solution-text">Métricas reais: sabe exatamente de onde vem cada paciente</span>
+              </li>
+              <li class="solution-item">
+                <div class="solution-icon" aria-hidden="true">🔗</div>
+                <span class="solution-text">Integração com seu sistema de agenda e CRM favorito</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         COMO FUNCIONA
+    ============================================= -->
+    <section class="how section" id="como-funciona" aria-labelledby="how-title">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="badge">Processo</div>
+          <h2 class="section-title" id="how-title">Como funciona</h2>
+          <p class="section-subtitle">
+            Em 4 etapas simples, sua presença digital passa de genérica para
+            referência na sua especialidade.
+          </p>
+        </div>
+
+        <div class="steps">
+          <div class="step-card reveal reveal-delay-1">
+            <div class="step-number">01</div>
+            <div class="step-icon">🗂️</div>
+            <h3 class="step-title">Briefing estratégico</h3>
+            <p class="step-desc">
+              Entendemos sua especialidade, perfil de paciente ideal, concorrência
+              e diferenciais. Nada é genérico.
+            </p>
+          </div>
+          <div class="step-card reveal reveal-delay-2">
+            <div class="step-number">02</div>
+            <div class="step-icon">✏️</div>
+            <h3 class="step-title">Design e copywriting</h3>
+            <p class="step-desc">
+              Criamos estrutura visual, textos persuasivos e elementos de prova
+              social que geram confiança imediata.
+            </p>
+          </div>
+          <div class="step-card reveal reveal-delay-3">
+            <div class="step-number">03</div>
+            <div class="step-icon">⚙️</div>
+            <h3 class="step-title">Desenvolvimento</h3>
+            <p class="step-desc">
+              Página responsiva, rápida e integrada com sua agenda ou CRM.
+              Entregamos em até 7 dias úteis.
+            </p>
+          </div>
+          <div class="step-card reveal reveal-delay-4">
+            <div class="step-number">04</div>
+            <div class="step-icon">📈</div>
+            <h3 class="step-title">Entrega e otimização</h3>
+            <p class="step-desc">
+              Acompanhamos métricas do primeiro mês e fazemos ajustes para
+              maximizar sua taxa de conversão.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <!-- =============================================
+         DIFERENCIAIS
+    ============================================= -->
+    <section class="features section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="badge">Diferenciais</div>
+          <h2 class="section-title" id="features-title">
+            O que torna a<br/>SaúdeLink Pro diferente
+          </h2>
+          <p class="section-subtitle">
+            Não somos uma agência genérica. Somos especialistas em landing pages
+            para saúde — alinhadas à ética profissional e focadas em resultado.
+          </p>
+        </div>
+
+        <div class="features__grid">
+          <article class="feature-card reveal reveal-delay-1">
+            <div class="feature-card__icon" aria-hidden="true">⚕️</div>
+            <h3 class="feature-card__title">Foco exclusivo em saúde</h3>
+            <p class="feature-card__desc">
+              Conhecemos as particularidades do seu segmento, as restrições
+              éticas e o tipo de linguagem que gera confiança sem prometer
+              milagres ou infringir normas.
+            </p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-2">
+            <div class="feature-card__icon" aria-hidden="true">📱</div>
+            <h3 class="feature-card__title">Mobile-first de verdade</h3>
+            <p class="feature-card__desc">
+              7 em cada 10 pacientes navegam pelo celular. Sua landing é pensada
+              primeiro para telas menores, garantindo clareza, rapidez e
+              botões de ação sempre à mão.
+            </p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-3">
+            <div class="feature-card__icon" aria-hidden="true">🧠</div>
+            <h3 class="feature-card__title">Copywriting estratégico</h3>
+            <p class="feature-card__desc">
+              Estruturamos o conteúdo com gatilhos de confiança, prova social
+              e clareza na proposta de valor, guiando o paciente até o
+              agendamento — sem pressão barata.
+            </p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-4">
+            <div class="feature-card__icon" aria-hidden="true">🔗</div>
+            <h3 class="feature-card__title">Integrações inteligentes</h3>
+            <p class="feature-card__desc">
+              Conectamos sua landing a ferramentas como agendas online, CRM e
+              plataformas de telemedicina, para que seu fluxo seja simples
+              e rastreável.
+            </p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-2">
+            <div class="feature-card__icon" aria-hidden="true">⚡</div>
+            <h3 class="feature-card__title">Performance e SEO</h3>
+            <p class="feature-card__desc">
+              Páginas rápidas, otimizadas para Google e preparadas para
+              campanhas de tráfego pago — sem códigos pesados ou
+              dependência de plugins.
+            </p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-3">
+            <div class="feature-card__icon" aria-hidden="true">🛡️</div>
+            <h3 class="feature-card__title">LGPD e segurança</h3>
+            <p class="feature-card__desc">
+              Coleta de dados com consentimento, formulários seguros e foco na
+              privacidade dos pacientes, seguindo boas práticas alinhadas à LGPD.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         PORTFÓLIO / CASOS
+    ============================================= -->
+    <section class="portfolio section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="badge">Portfólio</div>
+          <h2 class="section-title" id="portfolio-title">
+            Alguns formatos de páginas<br/>que criamos para você
+          </h2>
+          <p class="section-subtitle">
+            Cada especialidade exige uma abordagem diferente. Abaixo, alguns
+            exemplos de estruturas que adaptamos para sua realidade.
+          </p>
+        </div>
+
+        <div class="portfolio__grid">
+          <!-- Caso 1 -->
+          <article class="case-card reveal reveal-delay-1">
+            <div class="case-card__preview case-card__preview--derm" aria-hidden="true">
+              💆‍♀️
+            </div>
+            <div class="case-card__body">
+              <div class="case-card__specialty">Dermatologia & Estética</div>
+              <h3 class="case-card__title">Captação de pacientes para procedimentos premium</h3>
+              <p class="case-card__desc">
+                Landing page focada em tratamentos de alta margem (harmonização,
+                bioestimuladores, lasers), com provas sociais, antes e depois
+                (dentro das normas) e filtros de qualificação.
+              </p>
+              <div class="case-metrics">
+                <div class="case-metric">
+                  <strong>21%</strong>
+                  <span>visitas → leads</span>
+                </div>
+                <div class="case-metric">
+                  <strong>+38</strong>
+                  <span>novos pacientes/mês</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Caso 2 -->
+          <article class="case-card reveal reveal-delay-2">
+            <div class="case-card__preview case-card__preview--odonto" aria-hidden="true">
+              😁
+            </div>
+            <div class="case-card__body">
+              <div class="case-card__specialty">Odontologia</div>
+              <h3 class="case-card__title">Implantes e lentes de contato dental</h3>
+              <p class="case-card__desc">
+                Página com foco em clareza de etapas, diferenciais técnicos
+                e depoimentos em vídeo, gerando mais confiança para
+                tratamentos de alto ticket.
+              </p>
+              <div class="case-metrics">
+                <div class="case-metric">
+                  <strong>17%</strong>
+                  <span>taxa de conversão</span>
+                </div>
+                <div class="case-metric">
+                  <strong>2,4x</strong>
+                  <span>ROI em 90 dias</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Caso 3 -->
+          <article class="case-card reveal reveal-delay-3">
+            <div class="case-card__preview case-card__preview--fisio" aria-hidden="true">
+              🏃‍♂️
+            </div>
+            <div class="case-card__body">
+              <div class="case-card__specialty">Fisioterapia & Reabilitação</div>
+              <h3 class="case-card__title">Agenda sempre preenchida com pacientes recorrentes</h3>
+              <p class="case-card__desc">
+                Estrutura pensada para marcar sessões em sequência, reforçando a
+                continuidade do tratamento e facilitando o retorno do paciente.
+              </p>
+              <div class="case-metrics">
+                <div class="case-metric">
+                  <strong>+42%</strong>
+                  <span>agendamentos recorrentes</span>
+                </div>
+                <div class="case-metric">
+                  <strong>10 dias</strong>
+                  <span>para encher a agenda</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Caso 4 -->
+          <article class="case-card reveal reveal-delay-4">
+            <div class="case-card__preview case-card__preview--personal" aria-hidden="true">
+              🏋️
+            </div>
+            <div class="case-card__body">
+              <div class="case-card__specialty">Personal Trainer & Nutrição</div>
+              <h3 class="case-card__title">Pacotes recorrentes e programas personalizados</h3>
+              <p class="case-card__desc">
+                Páginas que mostram metodologia, resultados e depoimentos
+                antes/depois (quando aplicável), incentivando planos
+                de longo prazo.
+              </p>
+              <div class="case-metrics">
+                <div class="case-metric">
+                  <strong>3x</strong>
+                  <span>aumento em leads</span>
+                </div>
+                <div class="case-metric">
+                  <strong>+29%</strong>
+                  <span>ticket médio</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =============================================
+         DEPOIMENTOS
+    ============================================= -->
+    <section class="testimonials section" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="badge" style="background:rgba(255,215,0,.15);border-color:rgba(255,215,0,.3);color:var(--color-gold);">
+            Depoimentos
+          </div>
+          <h2 class="section-title" id="testimonials-title">
+            Profissionais que já<br/>transformaram o digital
+          </h2>
+          <p class="section-subtitle">
+            Nada melhor do que ouvir de quem já passou pela experiência
+            de tirar a presença digital do papel.
+          </p>
+        </div>
+
+        <div class="testimonials__grid">
+          <article class="testimonial-card reveal reveal-delay-1">
+            <div class="testimonial-stars" aria-hidden="true">
+              ⭐⭐⭐⭐⭐
+            </div>
+            <p class="testimonial-text">
+              “Minha agenda já era cheia por indicação, mas eu não tinha previsibilidade.
+              Com a página da SaúdeLink Pro, consegui filtrar pacientes que realmente
+              valorizam meu trabalho e medir o retorno de cada campanha.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">AL</div>
+              <div>
+                <div class="author-name">Dra. Ana Luiza</div>
+                <div class="author-role">Dermatologista – São Paulo/SP</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal reveal-delay-2">
+            <div class="testimonial-stars" aria-hidden="true">
+              ⭐⭐⭐⭐⭐
+            </div>
+            <p class="testimonial-text">
+              “Sempre tive medo de parecer mercenário no digital. Eles entenderam
+              exatamente o tom que eu queria, respeitando o código de ética e,
+              ainda assim, aumentando a procura pelos meus procedimentos.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">RC</div>
+              <div>
+                <div class="author-name">Dr. Ricardo Campos</div>
+                <div class="author-role">Cirurgião Plástico – Curitiba/PR</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal reveal-delay-3">
+            <div class="testimonial-stars" aria-hidden="true">
+              ⭐⭐⭐⭐⭐
+            </div>
+            <p class="testimonial-text">
+              “Hoje eu sei exatamente quantos leads vieram do Instagram, do Google e
+              da minha página. Isso mudou completamente a forma como invisto em
+              marketing e cobro retorno da minha equipe.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">MS</div>
+              <div>
+                <div class="author-name">Dra. Mariana Souza</div>
+                <div class="author-role">Odontologia Estética – Florianópolis/SC</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =============================================
+         PLANOS
+    ============================================= -->
+    <section class="pricing section" id="planos" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="badge">Planos</div>
+          <h2 class="section-title" id="pricing-title">
+            Planos simples, foco em resultado
+          </h2>
+          <p class="section-subtitle">
+            Escolha o modelo que faz sentido para o seu momento. Todos os planos
+            incluem design exclusivo, textos estratégicos e suporte na implantação.
+          </p>
+        </div>
+
+        <div class="pricing__grid">
+
+          <!-- Plano Essencial -->
+          <article class="plan-card reveal reveal-delay-1">
+            <div class="plan-name">Essencial</div>
+            <div class="plan-price">
+              <sup>R$</sup>1.900
+            </div>
+            <p class="plan-desc">
+              Ideal para profissionais que estão estruturando a presença digital
+              com foco em um serviço principal.
+            </p>
+            <ul class="plan-features">
+              <li>1 landing page exclusiva</li>
+              <li>Design mobile-first</li>
+              <li>Copywriting focado em conversão</li>
+              <li>Integração com 1 agenda online</li>
+              <li>Configuração básica de domínio</li>
+            </ul>
+            <button class="btn btn-outline" type="button" data-plan="Essencial">
+              Quero este plano
+            </button>
+          </article>
+
+          <!-- Plano Premium (destacado) -->
+          <article class="plan-card plan-card--featured reveal reveal-delay-2">
+            <div class="plan-badge">Mais escolhido</div>
+            <div class="plan-name">Premium</div>
+            <div class="plan-price">
+              <sup>R$</sup>4.700
+            </div>
+            <p class="plan-desc">
+              Para clínicas e profissionais que atuam em mais de uma frente e
+              querem estrutura completa para campanhas.
+            </p>
+            <ul class="plan-features">
+              <li>Até 3 landing pages exclusivas</li>
+              <li>A/B testing de elementos-chave</li>
+              <li>Integração com agenda + CRM</li>
+              <li>Configuração avançada de Google Analytics</li>
+              <li>Suporte prioritário nos primeiros 60 dias</li>
+            </ul>
+            <button class="btn btn-primary" type="button" data-plan="Premium">
+              Quero este plano
+            </button>
+          </article>
+
+          <!-- Plano Corporativo -->
+          <article class="plan-card reveal reveal-delay-3">
+            <div class="plan-name">Corporativo</div>
+            <div class="plan-price">
+              <sup>R$</sup>Sob consulta
+            </div>
+            <p class="plan-desc">
+              Projetos sob medida para clínicas, redes e grupos médicos que
+              precisam de padronização em escala.
+            </p>
+            <ul class="plan-features">
+              <li>5+ landing pages personalizadas</li>
+              <li>Estratégia digital por unidade/especialidade</li>
+              <li>Treinamento da equipe interna</li>
+              <li>Reuniões estratégicas mensais</li>
+              <li>Suporte dedicado</li>
+            </ul>
+            <button class="btn btn-outline" type="button" data-plan="Corporativo">
+              Falar com especialista
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         FAQ
+    ============================================= -->
+    <section class="faq section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="badge">Dúvidas frequentes</div>
+          <h2 class="section-title" id="faq-title">
+            Perguntas que ouvimos todos os dias
+          </h2>
+          <p class="section-subtitle">
+            Se ainda restar alguma dúvida depois dessas respostas, vamos ficar
+            felizes em conversar com você.
+          </p>
+        </div>
+
+        <div class="faq__list">
+          <article class="faq-item reveal reveal-delay-1">
+            <button class="faq-question" type="button">
+              <span>Quanto tempo leva para minha landing page ficar pronta?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Em média, entre 7 e 10 dias úteis após o envio do briefing
+                completo e dos materiais necessários (logo, fotos, etc.).
+                Em casos mais complexos ou projetos corporativos, definimos
+                um cronograma específico em conjunto.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item reveal reveal-delay-2">
+            <button class="faq-question" type="button">
+              <span>Preciso ter site ou domínio pronto para contratar?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Não necessariamente. Se você já tiver domínio e hospedagem,
+                podemos utilizar sua estrutura atual. Caso não tenha, ajudamos
+                a registrar o domínio e configuramos a página em um ambiente
+                estável e seguro.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item reveal reveal-delay-3">
+            <button class="faq-question" type="button">
+              <span>Consigo editar textos e informações depois?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Sim. Entregamos a página com um painel simples para edição de
+                textos e informações principais ou, se preferir, oferecemos
+                pacotes de manutenção recorrente para que você não se preocupe
+                com essa parte.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item reveal reveal-delay-4">
+            <button class="faq-question" type="button">
+              <span>Vocês também fazem gestão de tráfego e redes sociais?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Nosso foco principal é a criação de landing pages que convertem.
+                Porém, temos parceiros especializados em tráfego pago e social
+                media para saúde e, se fizer sentido, podemos conectar você
+                a eles para um trabalho integrado.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         LEAD MAGNET
+    ============================================= -->
+    <section class="lead-magnet section" aria-labelledby="lead-title">
+      <div class="container">
+        <div class="lead-magnet__inner reveal">
+          <div>
+            <h2 class="lead-magnet__title" id="lead-title">
+              Baixe o guia: 5 elementos que toda landing page em saúde precisa ter
+            </h2>
+            <p class="lead-magnet__desc">
+              Um material direto ao ponto para médicos, dentistas e clínicas
+              que querem entender o que realmente importa na hora de ir para o digital.
+            </p>
+          </div>
+          <form class="lead-form" id="lead-form">
+            <input type="email" name="email" placeholder="Seu melhor e-mail profissional" required />
+            <button class="btn btn-primary" type="submit">
+              Receber guia →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         CTA FINAL / CONTATO
+    ============================================= -->
+    <section class="cta-final section" id="contato" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-final__inner reveal">
+          <h2 class="cta-final__title" id="cta-title">
+            Pronto para ter uma presença digital<br/>
+            à altura da <em>qualidade do seu atendimento</em>?
+          </h2>
+          <p class="cta-final__sub">
+            Solicite um diagnóstico gratuito e receba um plano claro de como
+            podemos transformar sua presença digital em um canal previsível
+            de novas consultas.
+          </p>
+          <div class="cta-final__actions">
+            <a href="https://wa.me/5599999999999" target="_blank" class="btn btn-primary">
+              Falar no WhatsApp →
+            </a>
+            <a href="mailto:contato@saudelinkpro.com.br" class="btn btn-ghost">
+              Ou enviar um e-mail
+            </a>
+          </div>
+          <p class="cta-final__note">
+            Sem compromisso, sem pressão. Em até 24h úteis respondemos com
+            orientações específicas para o seu caso.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="navbar__logo" aria-label="SaúdeLink Pro">
+            <div class="navbar__logo-icon" aria-hidden="true">
+              <!-- Reutiliza o mesmo ícone -->
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="#005B73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="#005B73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 12h1.5l1 -2 1.5 4 1 -3 .5 1H16" stroke="#00A878" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span>
+              <span class="logo-saude">Saúde</span><span class="logo-link">Link</span>
+              <span class="logo-pro">PRO</span>
+            </span>
+          </div>
+          <p>
+            Landing pages estratégicas para profissionais e clínicas da área da
+            saúde que querem previsibilidade, autoridade e pacientes de alto valor.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__col-title">Navegação</h3>
+          <ul class="footer__links">
+            <li><a href="#como-funciona">Como funciona</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#planos">Planos</a></li>
+            <li><a href="#faq">Perguntas frequentes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__col-title">Contato</h3>
+          <ul class="footer__links">
+            <li><a href="mailto:contato@saudelinkpro.com.br">contato@saudelinkpro.com.br</a></li>
+            <li><a href="https://wa.me/5599999999999" target="_blank">WhatsApp: (99) 99999-9999</a></li>
+            <li><a href="https://instagram.com/saude.link" target="_blank">@saude.link</a></li>
+            <li>Atendimento: seg a sex, 9h às 18h</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> SaúdeLink Pro. Todos os direitos reservados.</span>
+        <div class="footer__social" aria-label="Redes sociais">
+          <a href="https://instagram.com/saude.link" target="_blank" class="social-link" aria-label="Instagram">
+            IG
+          </a>
+          <a href="https://wa.me/5599999999999" target="_blank" class="social-link" aria-label="WhatsApp">
+            WA
+          </a>
+          <a href="#contato" class="social-link" aria-label="Contato">
+            ✉️
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/5599999999999" target="_blank" class="whatsapp-float" aria-label="Falar com SaúdeLink Pro no WhatsApp">
+    <!-- Ícone simples de WhatsApp em SVG -->
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2a9.91 9.91 0 00-9.92 9.92A9.86 9.86 0 002.65 17L2 22l5.14-1.62a9.94 9.94 0 004.86 1.3h0A9.91 9.91 0 0012 2z" fill="#fff"/>
+      <path d="M17.2 14.3c-.29-.15-1.73-.85-2-.95s-.46-.15-.65.15-.75.95-.92 1.15-.34.22-.63.07a7.94 7.94 0 01-2.34-1.44 8.8 8.8 0 01-1.62-2c-.17-.29 0-.45.12-.6s.29-.34.43-.51a2 2 0 00.29-.49.54.54 0 000-.52c-.08-.15-.64-1.57-.88-2.15s-.46-.5-.64-.51h-.55a1.06 1.06 0 00-.77.36 3.23 3.23 0 00-1 2.39 5.56 5.56 0 001.16 3.05 12.67 12.67 0 004.86 4.08 5.44 5.44 0 002.61.82 2.23 2.23 0 001.46-.68 1.81 1.81 0 00.41-1.11c0-.19-.03-.29-.06-.31z" fill="#25D366"/>
+    </svg>
+  </a>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Voltar ao topo">
+    ↑
+  </button>
+
+  <script>
+    // Ano automático no footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navbar scroll behavior
+    const navbar = document.getElementById('navbar');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY > 40;
+      navbar.classList.toggle('scrolled', scrolled);
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // Scroll to top
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Mobile menu (simples: scrolla para seções via links externos se quiser)
+    const hamburger = document.getElementById('hamburger');
+    hamburger.addEventListener('click', () => {
+      const nav = document.querySelector('.navbar__nav');
+      const cta = document.querySelector('.navbar__cta');
+      const open = nav.style.display === 'flex';
+      nav.style.display = open ? 'none' : 'flex';
+      cta.style.display = open ? 'none' : 'block';
+      nav.style.flexDirection = 'column';
+      nav.style.position = 'absolute';
+      nav.style.top = '60px';
+      nav.style.right = '1rem';
+      nav.style.background = 'rgba(7,26,32,.98)';
+      nav.style.padding = '1rem 1.5rem';
+      nav.style.borderRadius = '12px';
+      nav.style.boxShadow = '0 12px 30px rgba(0,0,0,.35)';
+      hamburger.setAttribute('aria-expanded', !open);
+    });
+
+    // IntersectionObserver para animações reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    revealElements.forEach(el => observer.observe(el));
+
+    // FAQ accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      question.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Lead magnet submit (simulação)
+    const leadForm = document.getElementById('lead-form');
+    leadForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = leadForm.email.value.trim();
+      if (!email) return;
+      alert('Obrigado! Em breve você receberá o guia no seu e-mail.');
+      leadForm.reset();
+    });
+
+    // CTA de planos -> ancora para contato com plano pré-selecionado (simples)
+    document.querySelectorAll('[data-plan]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const plan = btn.getAttribute('data-plan');
+        const url = 'https://wa.me/5599999999999?text=' +
+          encodeURIComponent('Olá, tenho interesse no plano ' + plan + ' da SaúdeLink Pro.');
+        window.open(url, '_blank');
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
